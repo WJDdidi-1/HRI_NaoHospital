@@ -83,3 +83,38 @@ def test_heavier_cells_are_avoided_when_a_cheaper_route_exists():
     distance, path = dijkstra(grid, (0, 2), (0, 6))
     assert distance > 0
     assert all(grid[row][column] == 1 for row, column in path)
+
+
+def test_astar_matches_optimal_weighted_routes():
+    from Path_Calculation import astar
+
+    grid = [[0.25] * 12 for _ in range(4)]
+    grid[0][4] = 8
+    for maze, start, end in [(FLOOR, (2, 2), point) for point in DEPARTMENTS.values()] + [
+        (grid, (0, 0), (0, 11)),
+        ([[1, 0, 1]], (0, 0), (0, 2)),
+        ([[1]], (0, 0), (0, 0)),
+    ]:
+        cost, path = astar(maze, start, end)
+        assert cost == dijkstra(maze, start, end)[0]
+        if cost == -1:
+            assert path == []
+            continue
+        assert path[0] == start and path[-1] == end
+        assert sum(maze[r][c] for r, c in path[1:]) == cost
+        assert all(maze[r][c] > 0 for r, c in path)
+        assert all(abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1 for a, b in zip(path, path[1:]))
+
+
+def test_astar_handles_a_blocked_or_out_of_range_endpoint():
+    from Path_Calculation import astar
+
+    assert astar([[0, 1]], (0, 0), (0, 1)) == (-1, [])
+    assert astar([[1]], (0, 0), (0, 1)) == (-1, [])
+
+
+def test_astar_rejects_negative_costs():
+    from Path_Calculation import astar
+
+    with pytest.raises(ValueError):
+        astar([[1, -1, 1]], (0, 0), (0, 2))

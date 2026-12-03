@@ -19,7 +19,7 @@ import pyaudio
 import pickle
 import struct
 from Navigation import run_navigation
-from Path_Calculation import dijkstra
+from Path_Calculation import astar
 from GUI import get_updated_maze
 from Motion import move_robot_along_path
 
@@ -779,7 +779,7 @@ def Navi(destination, maze):
     import threading
     import time
 
-    distance, path = dijkstra(maze, start, end)
+    distance, path = astar(maze, start, end)
     #path, distance = ([(7, 6), (6, 6)], 15)
 
     t1 = threading.Thread(target = run_navigation(maze, start, end))
