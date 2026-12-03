@@ -7,7 +7,6 @@ import qi
 
 from GUI import get_updated_maze
 from Navigation import run_navigation
-from Path_Calculation import dijkstra
 from HRI_Speech_EmoRec_Interaction import (
     HybridSession,
     PCCameraReceiver,

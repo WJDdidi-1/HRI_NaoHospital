@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib
 matplotlib.use('TkAgg')
 import matplotlib.pyplot as plt
-from Path_Calculation import dijkstra
+from Path_Calculation import astar
 
 
 def run_navigation(maze1, start, end, show=True):
@@ -10,7 +10,7 @@ def run_navigation(maze1, start, end, show=True):
     Runs pathfinding from start to end and optionally displays the result.
     Returns (distance, path)
     """
-    distance, path = dijkstra(maze1, start, end)
+    distance, path = astar(maze1, start, end)
 
     maze = np.array([
         [0, 0, 1, 1, 1, 1, 1, 1],
@@ -45,10 +45,10 @@ def run_navigation(maze1, start, end, show=True):
         plt.text(6, 5, 'lab:' + str(maze1[5, 6]), va='center', ha='center', color='white', fontsize=12)
         plt.show()
 
-    print "Shortest Path Distance: %d" % distance
-    print "Path:"
+    print("Shortest Path Cost: %g" % distance)
+    print("Path:")
     for step in path:
-        print step
+        print(step)
 
     #return distance, path
 

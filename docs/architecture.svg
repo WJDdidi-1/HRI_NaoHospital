@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-labelledby="t d">
   <title id="t">MediNAO system flow</title>
-  <desc id="d">A visitor is seen by the camera and the expression model, the dialogue asks for a department, the Dijkstra planner routes over the floorplan weights and obstacles, and the motion layer walks the robot while speech answers the visitor.</desc>
+  <desc id="d">A visitor is seen by the camera and the expression model, the dialogue asks for a department, the A* planner routes over the floorplan weights and obstacles, and the motion layer walks the robot while speech answers the visitor.</desc>
   <style>
     .box{fill:#ffffff;stroke:#c9ced6;stroke-width:1.5}
     .box-a{fill:#f4f7ff;stroke:#9db4e8}
@@ -37,7 +37,7 @@
 
   <rect class="box box-a" x="462" y="182" width="200" height="96" rx="10"/>
   <text class="t" x="478" y="208">Route planner</text>
-  <text class="s" x="478" y="226">Dijkstra over 8×8 weights</text>
+  <text class="s" x="478" y="226">A* over floorplan weights</text>
   <text class="s" x="478" y="242">obstacles inflate cell cost</text>
   <text class="m" x="478" y="262">Path_Calculation.py</text>
 
